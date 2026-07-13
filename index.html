@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilmar Jay Cordero — Social Media Manager & Short-Form Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161c;
+    --ink-soft:#20232c;
+    --paper:#eef0f4;
+    --card:#ffffff;
+    --accent:#ff4d6d;
+    --accent-2:#29d9c2;
+    --muted:#63687a;
+    --line:#d8dce4;
+    --line-dark:#33374330;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.02em;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--accent);color:#fff;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(238,240,244,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .nav-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:16px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .rec-dot{
+    width:9px;height:9px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 3px rgba(255,77,109,0.18);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-size:13px;font-weight:600;background:var(--ink);color:#fff;
+    padding:9px 16px;border-radius:100px;
+  }
+  .nav-cta:hover{background:var(--accent-2);color:var(--ink);}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+  .mobile-menu{
+    display:none;position:fixed;top:68px;left:0;right:0;background:var(--card);
+    border-bottom:1px solid var(--line);z-index:99;
+    flex-direction:column;padding:12px 32px 20px;gap:4px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:12px 0;font-size:15px;border-bottom:1px solid var(--line);}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:112px 0 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--accent);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:1px;background:var(--accent);
+  }
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:168px;padding-bottom:100px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,58px);
+    line-height:1.04;
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--accent);
+  }
+  .hero p.lede{
+    font-size:18px;line-height:1.6;color:var(--muted);
+    margin-top:22px;max-width:460px;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    font-weight:600;font-size:14.5px;padding:14px 24px;border-radius:100px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--accent);transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--line-dark);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+
+  .hero-stats{display:flex;gap:34px;margin-top:48px;}
+  .hero-stats div{border-left:2px solid var(--line);padding-left:14px;}
+  .hero-stats .num{font-family:'Space Grotesk';font-weight:700;font-size:22px;}
+  .hero-stats .lbl{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+  /* phone mockup — signature element */
+  .phone-wrap{display:flex;justify-content:center;}
+  .phone{
+    width:270px;background:var(--ink);border-radius:34px;padding:14px;
+    box-shadow:0 30px 60px -20px rgba(20,22,28,0.45);
+    position:relative;
+  }
+  .phone-notch{
+    position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:70px;height:18px;background:var(--ink);border-radius:0 0 12px 12px;
+    z-index:3;
+  }
+  .screen{
+    background:linear-gradient(155deg,#1c1f28,#0e0f13 70%);
+    border-radius:22px;aspect-ratio:9/16;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .screen-top{
+    padding:34px 14px 0;display:flex;justify-content:space-between;
+    font-size:10.5px;color:#ffffffb0;
+  }
+  .caption-stage{
+    flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px;
+  }
+  .caption-text{
+    color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:21px;
+    text-align:center;line-height:1.25;
+    text-shadow:0 2px 14px rgba(0,0,0,0.4);
+  }
+  .caption-text span{
+    background:var(--accent);padding:1px 8px;border-radius:4px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .timeline-block{padding:0 14px 20px;}
+  .waveform{display:flex;align-items:flex-end;gap:2px;height:26px;margin-bottom:10px;}
+  .waveform i{
+    flex:1;background:var(--accent-2);opacity:0.75;border-radius:2px;
+  }
+  .scrubber{
+    height:4px;background:#ffffff26;border-radius:4px;position:relative;overflow:visible;
+  }
+  .scrubber .fill{
+    position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px;
+  }
+  .scrubber .cut{
+    position:absolute;top:-4px;width:2px;height:12px;background:#ffffff70;
+  }
+  .scrubber .playhead{
+    position:absolute;top:-5px;width:11px;height:11px;border-radius:50%;
+    background:#fff;box-shadow:0 0 0 3px rgba(255,77,109,0.35);
+  }
+  .time-row{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#ffffff80;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:start;
+  }
+  .about-card{
+    background:var(--ink);border-radius:var(--radius);padding:28px;color:#fff;
+    aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .about-card .role{font-size:12px;color:#ffffff90;}
+  .about-card .name-big{font-family:'Space Grotesk';font-weight:700;font-size:26px;margin-top:10px;}
+  .about-card .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .about-card .tags span{
+    font-size:11px;font-family:'IBM Plex Mono';border:1px solid #ffffff30;
+    padding:4px 9px;border-radius:100px;color:#ffffffcc;
+  }
+  .about h2{font-size:clamp(26px,3vw,36px);margin-bottom:22px;}
+  .about p{font-size:16.5px;line-height:1.75;color:var(--ink-soft);margin-bottom:18px;}
+  .about p:last-of-type{margin-bottom:0;}
+  .about strong{color:var(--ink);}
+
+  /* ---------- SERVICES (timeline tracks) ---------- */
+  .track{
+    display:grid;grid-template-columns:120px 1fr;gap:0;
+    border-top:1px solid var(--line);
+    padding:34px 0;
+  }
+  .track:last-child{border-bottom:1px solid var(--line);}
+  .track-label{
+    font-family:'IBM Plex Mono';font-size:13px;color:var(--muted);
+    display:flex;align-items:flex-start;gap:8px;padding-top:4px;
+  }
+  .track-label .chip{
+    width:8px;height:8px;border-radius:2px;margin-top:5px;flex-shrink:0;
+  }
+  .track-body h3{font-size:21px;margin-bottom:14px;}
+  .track-body ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;}
+  .track-body li{
+    font-size:14.5px;color:var(--ink-soft);padding-left:16px;position:relative;line-height:1.5;
+  }
+  .track-body li::before{
+    content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--accent-2);border-radius:1px;
+  }
+
+  /* ---------- TOOLS ---------- */
+  .tools-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .tool-chip{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:170px;
+    flex:1 1 200px;
+  }
+  .tool-chip .t-name{font-weight:600;font-size:14.5px;}
+  .tool-chip .t-use{font-size:12.5px;color:var(--muted);font-family:'IBM Plex Mono';}
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .p-card{
+    aspect-ratio:9/16;border-radius:16px;border:1.5px dashed var(--line-dark);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--muted);background:var(--card);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .p-card:hover{border-color:var(--accent);background:#fff;}
+  .p-card .plus{
+    width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-dark);
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+  }
+  .p-card .p-label{font-size:12.5px;font-family:'IBM Plex Mono';text-align:center;padding:0 14px;}
+
+  /* ---------- SAMPLE CONTENT ---------- */
+  .sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .notif-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
+    max-width:380px;
+  }
+  .notif-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .notif-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .notif-top .h{font-weight:600;font-size:13.5px;}
+  .notif-top .s{font-size:11.5px;color:var(--muted);}
+  .notif-card p{font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0;}
+  .shotlist{list-style:none;margin:0;padding:0;}
+  .shotlist li{
+    display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .shotlist li:last-child{border-bottom:1px solid var(--line);}
+  .shot-num{font-family:'IBM Plex Mono';font-size:12px;color:var(--accent);width:56px;flex-shrink:0;}
+  .shot-desc{font-size:15px;color:var(--ink-soft);}
+
+  /* ---------- TRUST ---------- */
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px;}
+  .trust-item{display:flex;gap:14px;align-items:flex-start;padding:6px 0;}
+  .trust-check{
+    width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;
+  }
+  .trust-item p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.5;}
+  .trust-note{
+    margin-top:36px;font-family:'Space Grotesk';font-weight:600;font-size:19px;
+    border-left:3px solid var(--accent);padding-left:18px;color:var(--ink);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{margin-top:130px;background:var(--ink);color:#fff;padding:96px 0 60px;border-radius:32px 32px 0 0;}
+  .contact-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .contact-section h2{font-size:clamp(30px,4.4vw,50px);max-width:680px;line-height:1.08;}
+  .contact-section .lede{color:#ffffffa0;font-size:17px;margin-top:20px;max-width:520px;line-height:1.6;}
+  .contact-details{display:flex;gap:48px;margin-top:52px;flex-wrap:wrap;}
+  .cd-item .lbl{font-family:'IBM Plex Mono';font-size:11.5px;color:#ffffff70;text-transform:uppercase;margin-bottom:8px;}
+  .cd-item .val{font-size:17px;font-weight:600;}
+  .cd-item a.val:hover{color:var(--accent);}
+  footer{margin-top:70px;padding-top:24px;border-top:1px solid #ffffff20;
+    display:flex;justify-content:space-between;font-size:12.5px;color:#ffffff60;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .phone-wrap{margin-top:20px;order:-1;}
+    .phone{width:220px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-card{aspect-ratio:auto;padding:24px;}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .sample-grid{grid-template-columns:1fr;gap:36px;}
+    .trust-grid{grid-template-columns:1fr;}
+    .track{grid-template-columns:1fr;gap:12px;}
+    .track-body ul{grid-template-columns:1fr;}
+    section{padding-top:80px;}
+    .wrap{padding:0 20px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .rec-dot{animation:none;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-name"><span class="rec-dot"></span> Wilmar Jay Cordero</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#tools">Tools</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#trust">Why Me</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#tools">Tools</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#trust">Why Me</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Social Media Manager & Short-Form Video Editor</div>
+      <h1>I turn raw clips into <em>scroll-stopping</em> content.</h1>
+      <p class="lede">I help small businesses look organized, active, and worth following online — through clean social content and short-form video edits built to hold attention.</p>
+      <div class="hero-ctas">
+        <a href="#portfolio" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Let's talk</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">20–30s</div><div class="lbl">Typical edit length</div></div>
+        <div><div class="num">3</div><div class="lbl">Core services</div></div>
+        <div><div class="num">PH</div><div class="lbl">Based, open worldwide</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="screen">
+          <div class="screen-top">
+            <span class="mono" id="tc-current">00:00:07</span>
+            <span class="mono">REC ●</span>
+          </div>
+          <div class="caption-stage">
+            <div class="caption-text" id="captionText"><span>STOP SCROLLING</span></div>
+          </div>
+          <div class="timeline-block">
+            <div class="waveform" id="waveform"></div>
+            <div class="scrubber">
+              <div class="fill" id="scrubFill" style="width:28%"></div>
+              <div class="cut" style="left:22%"></div>
+              <div class="cut" style="left:58%"></div>
+              <div class="cut" style="left:81%"></div>
+              <div class="playhead" id="playhead" style="left:28%"></div>
+            </div>
+            <div class="time-row">
+              <span class="mono">CUT 02</span>
+              <span class="mono" id="tc-total">00:00:24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal about-card-wrap">
+      <div class="about-card">
+        <div>
+          <div class="role mono">PROFILE</div>
+          <div class="name-big">Wilmar Jay<br>Cordero</div>
+        </div>
+        <div class="tags">
+          <span>BSN Student</span>
+          <span>Content Editor</span>
+          <span>Philippines</span>
+        </div>
+      </div>
+    </div>
+    <div class="about reveal">
+      <div class="eyebrow">About Me</div>
+      <h2>From patient charts to content calendars.</h2>
+      <p>I'm a <strong>Bachelor of Science in Nursing</strong> student with a background in both clinical and administrative environments — settings that don't forgive sloppy work. That's where I built my attention to detail, organization, and communication skills.</p>
+      <p>I brought those same habits into digital work, focusing on <strong>social media management</strong> and <strong>video editing</strong>. I help brands improve how they present themselves online through structured, visually appealing, and engaging content.</p>
+      <p>I'm highly adaptable, a fast learner, and committed to improving my craft with every client I work with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow reveal">What I Can Do For Your Business</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px);max-width:640px;margin-bottom:10px;">Three tracks, one polished result.</h2>
+
+    <div style="margin-top:50px;">
+      <div class="track reveal">
+        <div class="track-label"><span class="chip" style="background:var(--accent-2);"></span>TRACK V1<br>Video</div>
+        <div class="track-body">
+          <h3>Social Media Management</h3>
+          <ul>
+            <li>Plan and organize content for consistent posting</li>
+            <li>Build simple, clear content calendars</li>
+            <li>Write engaging captions that match your brand voice</li>
+            <li>Monitor engagement — likes, comments, reach</li>
+            <li>Help improve your overall page appearance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="track reveal">
+        <div class="track-label"><span class="chip" style="background:var(--accent);"></span>TRACK V2<br>Video</div>
+        <div class="track-body">
+          <h3>Short-Form Video Editing</h3>
+          <ul>
+            <li>Edit TikTok, Reels, and short videos (20–30 seconds)</li>
+            <li>Add captions, cuts, and smooth transitions</li>
+            <li>Build attention-grabbing edits for higher engagement</li>
+            <li>Turn raw clips into polished, on-brand content</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="track reveal">
+        <div class="track-label"><span class="chip" style="background:#8b8fa3;"></span>TRACK T1<br>Text</div>
+        <div class="track-body">
+          <h3>Canva Content Design</h3>
+          <ul>
+            <li>Social media posts and promotional graphics</li>
+            <li>Stories and visual layouts</li>
+            <li>Clean, modern, brand-consistent designs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <div class="eyebrow reveal">Tools I Use</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px);max-width:520px;margin-bottom:30px;">My everyday toolkit.</h2>
+    <div class="tools-row reveal">
+      <div class="tool-chip"><span class="t-name">Canva</span><span class="t-use">design & content creation</span></div>
+      <div class="tool-chip"><span class="t-name">CapCut</span><span class="t-use">video editing</span></div>
+      <div class="tool-chip"><span class="t-name">Google Workspace</span><span class="t-use">docs, sheets, drive</span></div>
+      <div class="tool-chip"><span class="t-name">ChatGPT</span><span class="t-use">content & caption assistance</span></div>
+      <div class="tool-chip"><span class="t-name">Buffer / Meta Suite</span><span class="t-use">scheduling</span></div>
+      <div class="tool-chip"><span class="t-name">Zoom / Google Meet</span><span class="t-use">communication</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="eyebrow reveal">Portfolio</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px);max-width:600px;margin-bottom:14px;">Selected work, coming into frame.</h2>
+    <p class="reveal" style="color:var(--muted);font-size:15.5px;max-width:560px;margin-bottom:40px;">This section is set up to hold your best social graphics, edits, and layouts. Drop each project into a slot below.</p>
+    <div class="portfolio-grid reveal">
+      <div class="p-card"><div class="plus">+</div><div class="p-label">Social Media<br>Graphic</div></div>
+      <div class="p-card"><div class="plus">+</div><div class="p-label">Short-Form<br>Video Edit</div></div>
+      <div class="p-card"><div class="plus">+</div><div class="p-label">Content Layout<br>& Design</div></div>
+      <div class="p-card"><div class="plus">+</div><div class="p-label">Branding<br>Practice Project</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE CONTENT -->
+<section id="sample">
+  <div class="wrap sample-grid">
+    <div class="reveal">
+      <div class="eyebrow">Sample Content</div>
+      <h2 style="font-size:clamp(24px,2.8vw,32px);margin-bottom:20px;">Example caption — coffee shop</h2>
+      <div class="notif-card">
+        <div class="notif-top">
+          <div class="notif-avatar"></div>
+          <div>
+            <div class="h">yourcafe.ph</div>
+            <div class="s mono">Sponsored · Reel</div>
+          </div>
+        </div>
+        <p>Your daily dose of calm ☕✨<br>Take a break, sip your favorite brew, and enjoy the moment.<br>📍 Visit us today!</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Sample Content Ideas</div>
+      <h2 style="font-size:clamp(24px,2.8vw,32px);margin-bottom:20px;">A day in the shot list</h2>
+      <ul class="shotlist">
+        <li><span class="shot-num mono">SHOT 01</span><span class="shot-desc">Before & after coffee shots</span></li>
+        <li><span class="shot-num mono">SHOT 02</span><span class="shot-desc">"A day in our café" short video</span></li>
+        <li><span class="shot-num mono">SHOT 03</span><span class="shot-desc">Customer experience clips</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap">
+    <div class="eyebrow reveal">Why Clients Can Trust Me</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px);max-width:600px;margin-bottom:36px;">Still early, never careless.</h2>
+    <div class="trust-grid reveal">
+      <div class="trust-item"><div class="trust-check">✓</div><p>Detail-oriented and organized</p></div>
+      <div class="trust-item"><div class="trust-check">✓</div><p>Clear and professional communication</p></div>
+      <div class="trust-item"><div class="trust-check">✓</div><p>Consistent and reliable with deadlines</p></div>
+      <div class="trust-item"><div class="trust-check">✓</div><p>Willing to learn and adapt quickly</p></div>
+      <div class="trust-item"><div class="trust-check">✓</div><p>Focused on helping your brand grow</p></div>
+    </div>
+    <p class="trust-note reveal">I may be starting out, but I treat every project with professionalism and dedication.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="eyebrow reveal" style="color:var(--accent-2);">Let's Work Together</div>
+    <h2 class="reveal">If you want your content to stay consistent and look more professional online, I'd love to help.</h2>
+    <p class="lede reveal">Open for freelance and part-time work — send a message and let's talk about your content.</p>
+    <div class="contact-details reveal">
+      <div class="cd-item">
+        <div class="lbl">Email</div>
+        <a class="val" href="mailto:youremail@example.com">youremail@example.com</a>
+      </div>
+      <div class="cd-item">
+        <div class="lbl">Location</div>
+        <div class="val">Philippines</div>
+      </div>
+      <div class="cd-item">
+        <div class="lbl">Availability</div>
+        <div class="val">Open — freelance / part-time</div>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 Wilmar Jay Cordero</span>
+      <span>Social Media Manager & Short-Form Video Editor</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // scroll reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }
+
+  // waveform bars
+  const wf = document.getElementById('waveform');
+  for(let i=0;i<28;i++){
+    const bar = document.createElement('i');
+    bar.style.height = (20 + Math.random()*80) + '%';
+    wf.appendChild(bar);
+  }
+
+  // hero mockup: cycling captions + moving playhead
+  if(!reduceMotion){
+    const captions = [
+      {text:'STOP SCROLLING', pos:8, tc:'00:00:03'},
+      {text:'from raw clip', pos:28, tc:'00:00:08'},
+      {text:'to <span>polished reel</span>', pos:52, tc:'00:00:14'},
+      {text:'in one edit.', pos:78, tc:'00:00:20'},
+    ];
+    let idx = 0;
+    const captionEl = document.getElementById('captionText');
+    const fillEl = document.getElementById('scrubFill');
+    const headEl = document.getElementById('playhead');
+    const tcEl = document.getElementById('tc-current');
+
+    function tick(){
+      const c = captions[idx];
+      captionEl.style.opacity = 0;
+      setTimeout(()=>{
+        captionEl.innerHTML = c.text.includes('<span>') ? c.text : '<span>'+c.text+'</span>';
+        captionEl.style.opacity = 1;
+        fillEl.style.width = c.pos + '%';
+        headEl.style.left = c.pos + '%';
+        tcEl.textContent = c.tc;
+      }, 220);
+      idx = (idx + 1) % captions.length;
+    }
+    captionEl.style.transition = 'opacity .22s ease';
+    setInterval(tick, 2200);
+  }
+</script>
+
+</body>
+</html>
